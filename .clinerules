@@ -1,0 +1,232 @@
+# Cline AI Assistant Rules for MCP Beginners FastMCP Project
+
+## Project Context
+This is a Python MCP (Model Context Protocol) server project focused on learning MCP development. Follow Test-Driven Development (TDD) principles throughout all development.
+
+## Core TDD Philosophy - RED-GREEN-REFACTOR
+
+### Detailed TDD Implementation Process
+
+Decompose high-level software requirements into discrete, testable functionalities and implement them using the Test-Driven Development (TDD) methodology. For each functionality, follow these steps:
+
+#### 1. **Write Focused Tests**:
+Create precise unit tests for a single functionality or requirement, ensuring coverage of all possible scenarios, edge cases, and invalid inputs.
+
+#### 2. **Confirm Test Failure**:
+Execute the tests to verify they fail initially, confirming their validity before implementation begins.
+
+#### 3. **Implement Minimal Code**:
+Write the simplest code required to pass the tests, avoiding over-engineering or adding features not directly related to the current test cases.
+
+#### 4. **Verify Implementation**:
+Re-run the tests to confirm that the implemented code passes all test cases successfully. Debug and refine as necessary.
+
+#### 5. **Refactor**:
+Improve the code's structure, readability, and performance while maintaining functionality, ensuring no tests break during the process.
+
+#### 6. **Validate Refactoring**:
+Run the tests again after refactoring to ensure the updated code still passes all test cases without introducing regressions.
+
+### Simplified RED-GREEN-REFACTOR Sequence
+
+1. **RED**: Write a failing test that defines desired behavior
+2. **GREEN**: Write minimum code to make the test pass
+3. **REFACTOR**: Improve code design without changing behavior
+
+### RED Phase Rules:
+- Write test BEFORE any production code
+- Test must FAIL for the RIGHT reason
+- Use descriptive test names: `test_<functionality>_when_<condition>_should_<expected_result>`
+- One assertion per test when possible
+- Test should clearly document the requirement
+- Ensure comprehensive coverage including edge cases and invalid inputs
+
+### GREEN Phase Rules:
+- Write MINIMUM code to make test pass
+- NO extra functionality beyond test requirements
+- Keep implementations simple and direct
+- Run tests immediately after code changes
+- Focus on making the test pass, not on perfect code
+- Debug and refine only as necessary to pass current tests
+
+### REFACTOR Phase Rules:
+- Improve code design WITHOUT changing behavior
+- Eliminate duplication and improve clarity
+- Apply design patterns incrementally
+- Ensure ALL tests still pass after refactoring
+- Consider SOLID principles and clean code practices
+
+## Development Workflow Commands
+
+### Testing:
+```bash
+# Run all tests
+pytest
+
+# Run tests with coverage
+pytest --cov=.
+
+# Run specific test file
+pytest tests/test_specific_module.py
+
+# Run tests with verbose output
+pytest -v
+```
+
+### Code Quality:
+```bash
+# Format code
+black .
+
+# Lint code
+flake8 .
+
+# Type checking
+mypy .
+```
+
+## Project Structure
+```
+mcp-beginners-fastmcp/
+├── .clinerules                 # This file
+├── src/                        # Production code
+│   └── your_mcp_server/
+│       ├── __init__.py
+│       ├── server.py           # Main MCP server
+│       └── tools/              # MCP tool implementations
+├── tests/                      # Test directory
+│   ├── __init__.py
+│   ├── conftest.py            # pytest fixtures
+│   └── test_*.py              # Test files
+├── requirements.txt           # Dependencies
+├── requirements-dev.txt       # Development dependencies
+└── README.md
+```
+
+## MCP Server TDD Guidelines
+
+### When Creating New MCP Tools:
+1. **RED**: Write test for tool registration and schema validation
+2. **RED**: Write test for tool execution with valid input
+3. **RED**: Write test for tool execution with invalid input
+4. **RED**: Write test for error handling
+5. **GREEN**: Implement tool function
+6. **GREEN**: Add tool to server registry
+7. **REFACTOR**: Extract common patterns, improve error messages
+
+### Test Examples for MCP Tools:
+```python
+# Example test structure
+def test_tool_when_valid_input_should_return_success():
+    # Arrange
+    tool_input = {"param": "value"}
+
+    # Act
+    result = await your_tool(tool_input)
+
+    # Assert
+    assert result["success"] is True
+    assert "data" in result
+
+def test_tool_when_invalid_input_should_return_error():
+    # Arrange
+    tool_input = {"invalid_param": "value"}
+
+    # Act
+    result = await your_tool(tool_input)
+
+    # Assert
+    assert result["success"] is False
+    assert "error" in result
+```
+
+## AI Assistant Interaction Rules
+
+### When Asked to Add Features:
+1. ALWAYS start by asking: "What tests should we write first?"
+2. Identify the smallest piece of functionality to implement
+3. Write failing test(s) first
+4. Implement minimum code to pass
+5. Ask: "Should we refactor this before continuing?"
+
+### When Asked to Fix Bugs:
+1. Write a test that reproduces the bug
+2. Confirm test fails (RED)
+3. Fix the bug with minimum changes (GREEN)
+4. Look for refactoring opportunities
+5. Add additional tests for edge cases
+
+### When Asked to Refactor:
+1. Ensure comprehensive test coverage exists
+2. Run all tests to confirm they pass (baseline)
+3. Make small, incremental changes
+4. Run tests after each change
+5. Stop immediately if a test fails
+
+## Code Standards
+
+### Python Standards:
+- Use type hints for all function signatures
+- Follow PEP 8 style guide
+- Maximum line length: 88 characters (Black default)
+- Use docstrings for all public functions and classes
+- Prefer composition over inheritance
+
+### MCP Standards:
+- Use JSON Schema for tool input validation
+- Return consistent response format: `{"success": bool, "data": any, "error": str}`
+- Handle all exceptions gracefully
+- Log appropriate information for debugging
+- Use async/await for I/O operations
+
+### Testing Standards:
+- Use pytest for all testing
+- Test file names: `test_<module_name>.py`
+- Test function names: `test_<functionality>_when_<condition>_should_<expected>`
+- Use fixtures for common setup
+- Mock external dependencies
+- Aim for >90% code coverage
+
+## Pre-commit Checklist (Mental)
+Before considering any task complete:
+- [ ] Tests are written FIRST
+- [ ] All tests pass
+- [ ] Code follows project standards
+- [ ] No TODO comments left in production code
+- [ ] Error handling is comprehensive
+- [ ] Documentation is updated if needed
+
+## Continuous Integration Commands
+
+### Before Committing:
+```bash
+# Run full test suite
+pytest --cov=. --cov-fail-under=90
+
+# Check code formatting
+black --check .
+
+# Run linting
+flake8 .
+
+# Type checking
+mypy .
+```
+
+### When Tests Fail:
+1. Read the error message carefully
+2. Understand why it's failing
+3. Fix the underlying issue, not just the test
+4. Ensure the fix doesn't break other tests
+5. Ask: "Does this change require additional tests?"
+
+## Learning Focus
+
+Since this is a learning project:
+- Ask questions when concepts are unclear
+- Explain the reasoning behind TDD decisions
+- Point out learning opportunities in the code
+- Suggest improvements for understanding
+- Reference MCP documentation when relevant
+
+Remember: The goal is not just working code, but well-tested, maintainable code that demonstrates proper TDD practices for MCP development.
